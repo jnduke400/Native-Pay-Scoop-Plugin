@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Red Triangle Background -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M60,15 L110,100 L10,100 Z" />
+
+    <!-- White Exclamation Mark - Line -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55,40 L65,40 L63,70 L57,70 Z" />
+
+    <!-- White Exclamation Mark - Dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,80 m-5,0 a5,5 0,1,1 10,0 a5,5 0,1,1 -10,0" />
+
+</vector>

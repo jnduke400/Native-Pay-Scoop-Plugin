@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="32dp"
+    android:viewportWidth="48"
+    android:viewportHeight="32">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4,0h40c2.2,0 4,1.8 4,4v24c0,2.2 -1.8,4 -4,4h-40c-2.2,0 -4,-1.8 -4,-4v-24c0,-2.2 1.8,-4 4,-4z" />
+
+    <!-- Border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E0E0E0"
+        android:strokeWidth="0.5"
+        android:pathData="M4,0h40c2.2,0 4,1.8 4,4v24c0,2.2 -1.8,4 -4,4h-40c-2.2,0 -4,-1.8 -4,-4v-24c0,-2.2 1.8,-4 4,-4z" />
+
+    <!-- Red Circle -->
+    <path
+        android:fillColor="#EB001B"
+        android:pathData="M20,16m-6,0a6,6 0,1,1 12,0a6,6 0,1,1 -12,0" />
+
+    <!-- Yellow Circle -->
+    <path
+        android:fillColor="#F79E1B"
+        android:pathData="M28,16m-6,0a6,6 0,1,1 12,0a6,6 0,1,1 -12,0" />
+
+    <!-- Overlap (Orange) -->
+    <path
+        android:fillColor="#FF5F00"
+        android:pathData="M24,11.5 C22.5,12.8 21.5,14.3 21.5,16 C21.5,17.7 22.5,19.2 24,20.5 C25.5,19.2 26.5,17.7 26.5,16 C26.5,14.3 25.5,12.8 24,11.5 Z" />
+</vector>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="32dp"
+    android:viewportWidth="48"
+    android:viewportHeight="32">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4,0h40c2.2,0 4,1.8 4,4v24c0,2.2 -1.8,4 -4,4h-40c-2.2,0 -4,-1.8 -4,-4v-24c0,-2.2 1.8,-4 4,-4z" />
+
+    <!-- Border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E0E0E0"
+        android:strokeWidth="0.5"
+        android:pathData="M4,0h40c2.2,0 4,1.8 4,4v24c0,2.2 -1.8,4 -4,4h-40c-2.2,0 -4,-1.8 -4,-4v-24c0,-2.2 1.8,-4 4,-4z" />
+
+    <!-- VISA Text -->
+    <path
+        android:fillColor="#1A1F71"
+        android:pathData="M15,10 L17,10 L19,22 L17,22 Z" />
+
+    <path
+        android:fillColor="#1A1F71"
+        android:pathData="M20,10 L22.5,10 L24,18 L25.5,10 L28,10 L25,22 L23,22 Z" />
+
+    <path
+        android:fillColor="#1A1F71"
+        android:pathData="M29,10 L31,10 L31,22 L29,22 Z" />
+
+    <path
+        android:fillColor="#F7B600"
+        android:pathData="M10,10 L12,10 L14,22 L12,22 Z" />
+</vector>

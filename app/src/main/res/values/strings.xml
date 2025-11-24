@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Native Pay Scoop Plugin</string>
+    <string name="payment_failed">Payment failed</string>
+    <string name="retry">RETRY</string>
+    <string name="secured_by">Secured By :</string>
+    <string name="close">Close</string>
+    <string name="error_icon">Error Icon</string>
+    <string name="payscoop_logo">PayScoop Logo</string>
+    <string name="payment_error_message">Please check your payment details and try again</string>
+</resources>

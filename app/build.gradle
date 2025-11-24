@@ -1,0 +1,97 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+// In your library module's build.gradle
+group = 'com.gtl.payscoop.native.plugin' // Your group ID
+version = '1.0.0'                 // Your version
+
+android {
+    namespace 'com.gtl.nativepayscoopplugin'
+    compileSdk 36
+
+    defaultConfig {
+        //applicationId "com.gtl.nativepayscoopplugin"
+        minSdk 33
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // This will generate AAR file
+    libraryVariants.all { variant ->
+        variant.outputs.all { output ->
+            output.outputFileName = "payments-${variant.versionName}.aar"
+        }
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+   /* implementation libs.activity*/
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+
+    implementation 'androidx.activity:activity:1.8.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+
+    // dependecies for Pay Scoop SDK
+
+    implementation files('libs/PayScoopSDKNative-2.0.6.jar')
+
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.15.2'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
+
+    implementation 'org.apache.commons:commons-lang3:3.14.0'
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            // Creates a Maven publication from the Android Library component
+            release(MavenPublication) {
+                from components.release
+                // Override groupId and artifactId if needed
+                groupId = project.group
+                artifactId = 'payscoop-native-plugin'
+                version = project.version
+            }
+        }
+        repositories {
+            maven {
+                name = "GitHubPackages"
+                // Replace OWNER with your username/organization and REPOSITORY with the repo name
+                url = uri("https://maven.pkg.github.com/jnduke500/REPOSITORY")
+                credentials {
+                    // Uses the credentials stored in ~/.gradle/gradle.properties
+                    username = project.findProperty("gpr.user") as String
+                    password = project.findProperty("gpr.key") as String
+                }
+            }
+        }
+    }
+}
