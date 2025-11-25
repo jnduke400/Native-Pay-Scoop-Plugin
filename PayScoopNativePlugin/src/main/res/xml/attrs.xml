@@ -1,0 +1,10 @@
+<!-- In attrs.xml -->
+<resources>
+    <declare-styleable name="PaymentTheme">
+        <attr name="paymentPrimaryColor" format="color" />
+        <attr name="paymentSuccessColor" format="color" />
+        <attr name="paymentErrorColor" format="color" />
+        <attr name="paymentTextColor" format="color" />
+        <attr name="paymentBackgroundColor" format="color" />
+    </declare-styleable>
+</resources>

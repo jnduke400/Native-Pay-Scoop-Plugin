@@ -1,3 +1,4 @@
+/*
 package com.gtl.nativepayscoopplugin;
 
 import android.app.Dialog;
@@ -19,13 +20,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import com.gtl.nativepayscoopplugin.config.PaymentConfig;
 import com.gtl.nativepayscoopplugin.dto.PaymentRequestDTO;
@@ -131,7 +130,8 @@ public class PaymentActivity extends AppCompatActivity {
     }
 
 
-    /*private void setupDialogWindow() {
+    */
+/*private void setupDialogWindow() {
         Window window = getWindow();
 
         // Set dialog size and position
@@ -146,7 +146,8 @@ public class PaymentActivity extends AppCompatActivity {
 
         // Add slide animation
         window.setWindowAnimations(R.style.DialogBottomAnimation);
-    }*/
+    }*//*
+
 
     private void setupDialogWindow() {
         Window window = getWindow();
@@ -411,7 +412,8 @@ public class PaymentActivity extends AppCompatActivity {
         if (tvPaymentOptions != null) tvPaymentOptions.setTextColor(config.getTextColorInt());
     }
 
-    /*private void applyButtonColors(PaymentConfig config) {
+    */
+/*private void applyButtonColors(PaymentConfig config) {
         System.out.println("=== APPLYING BUTTON COLORS ===");
         System.out.println("Primary Color: " + config.getPrimaryColor());
         System.out.println("Primary Color Int: " + config.getPrimaryColorInt());
@@ -441,7 +443,8 @@ public class PaymentActivity extends AppCompatActivity {
             btnConfirmPayment.setTextColor(Color.WHITE);
             System.out.println("Default button drawable applied");
         }
-    }*/
+    }*//*
+
 
     private void applyButtonColors(PaymentConfig config) {
         System.out.println("=== APPLYING BUTTON COLORS ===");
@@ -545,7 +548,8 @@ public class PaymentActivity extends AppCompatActivity {
             tvMobileMoney.setTextColor(config.getPrimaryColorInt());
 
             // Cards - UNSELECTED
-            /*if (hasCustomColors()) {
+            */
+/*if (hasCustomColors()) {
                 GradientDrawable unselectedBg = new GradientDrawable();
                 unselectedBg.setColor(Color.WHITE);
                 unselectedBg.setStroke(dpToPx(1), Color.parseColor("#E0E0E0"));
@@ -556,7 +560,8 @@ public class PaymentActivity extends AppCompatActivity {
             }
 
             imgCards.setColorFilter(config.getSecondaryTextColorInt());
-            tvCards.setTextColor(config.getSecondaryTextColorInt());*/
+            tvCards.setTextColor(config.getSecondaryTextColorInt());*//*
+
 
             // Cards - DISABLED STYLE
             applyDisabledCardsStyle(config, cornerRadius);
@@ -564,7 +569,8 @@ public class PaymentActivity extends AppCompatActivity {
             layoutMobileInput.setVisibility(View.VISIBLE);
         } else {
             // Mobile Money - UNSELECTED
-            /*if (hasCustomColors()) {
+            */
+/*if (hasCustomColors()) {
                 GradientDrawable unselectedBg = new GradientDrawable();
                 unselectedBg.setColor(Color.WHITE);
                 unselectedBg.setStroke(dpToPx(1), Color.parseColor("#E0E0E0"));
@@ -592,7 +598,8 @@ public class PaymentActivity extends AppCompatActivity {
             imgCards.setColorFilter(config.getPrimaryColorInt());
             tvCards.setTextColor(config.getPrimaryColorInt());
 
-            layoutMobileInput.setVisibility(View.GONE);*/
+            layoutMobileInput.setVisibility(View.GONE);*//*
+
 
             Toast.makeText(this, "Card payments are temporarily unavailable", Toast.LENGTH_SHORT).show();
            // return;
@@ -626,9 +633,11 @@ public class PaymentActivity extends AppCompatActivity {
         }
     }
 
-    /**
+    */
+/**
      * Check if custom colors were provided (not defaults)
-     */
+     *//*
+
     private boolean hasCustomColors() {
         // Check if any color is different from the default (with null safety)
         return (primaryColor != null && !primaryColor.equals("#6B4CDB")) ||
@@ -659,7 +668,8 @@ public class PaymentActivity extends AppCompatActivity {
                 TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics());
     }
 
-    /*private boolean validateForm() {
+    */
+/*private boolean validateForm() {
         boolean isValid = false;
 
         if (selectedPaymentMethod.equals("mobile_money")) {
@@ -675,7 +685,8 @@ public class PaymentActivity extends AppCompatActivity {
         btnConfirmPayment.setAlpha(isValid ? 1.0f : 0.5f);
 
         return isValid;
-    }*/
+    }*//*
+
 
     private boolean validateForm() {
         boolean isValid = false;
@@ -1097,7 +1108,8 @@ public class PaymentActivity extends AppCompatActivity {
                 .show();
     }
 
-    /*private void finishPayment(boolean success) {
+    */
+/*private void finishPayment(boolean success) {
         Intent resultIntent = new Intent();
         if (success) {
             resultIntent.putExtra("transactionId", transactionId);
@@ -1108,7 +1120,8 @@ public class PaymentActivity extends AppCompatActivity {
             setResult(RESULT_CANCELED, resultIntent);
         }
         finish();
-    }*/
+    }*//*
+
 
     private void finishPayment(boolean success) {
         Intent resultIntent = new Intent();
@@ -1159,4 +1172,4 @@ public class PaymentActivity extends AppCompatActivity {
             successDialog.dismiss();
         }
     }
-}
+}*/

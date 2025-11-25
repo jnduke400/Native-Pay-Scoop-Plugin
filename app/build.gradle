@@ -1,25 +1,24 @@
 plugins {
-    id 'com.android.library'
-    id 'maven-publish'
+    alias(libs.plugins.android.application)
 }
-
+/*
 // In your library module's build.gradle
 group = 'com.gtl.payscoop.native.plugin' // Your group ID
-version = '1.0.0'                 // Your version
+version = '1.0.0'  */               // Your version
 
 android {
     namespace 'com.gtl.nativepayscoopplugin'
     compileSdk 36
 
     defaultConfig {
-        //applicationId "com.gtl.nativepayscoopplugin"
+        applicationId "com.gtl.nativepayscoopplugin"
         minSdk 33
         targetSdk 36
         versionCode 1
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles "consumer-rules.pro"
+        //consumerProguardFiles "consumer-rules.pro"
     }
 
     buildTypes {
@@ -45,7 +44,7 @@ dependencies {
 
     implementation libs.appcompat
     implementation libs.material
-   /* implementation libs.activity*/
+    implementation libs.activity
     implementation libs.constraintlayout
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
@@ -57,24 +56,14 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.cardview:cardview:1.0.0'
 
-
-    // dependecies for Pay Scoop SDK
-
-    implementation files('libs/PayScoopSDKNative-2.0.6.jar')
-
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.15.2'
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
-    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
-
-    implementation 'org.apache.commons:commons-lang3:3.14.0'
 }
 
-afterEvaluate {
+/*afterEvaluate {
     publishing {
         publications {
             // Creates a Maven publication from the Android Library component
             release(MavenPublication) {
-                from components.release
+                from components.android
                 // Override groupId and artifactId if needed
                 groupId = project.group
                 artifactId = 'payscoop-native-plugin'
@@ -94,4 +83,4 @@ afterEvaluate {
             }
         }
     }
-}
+}*/

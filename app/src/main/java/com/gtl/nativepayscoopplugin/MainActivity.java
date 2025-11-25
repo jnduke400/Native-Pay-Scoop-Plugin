@@ -2,7 +2,6 @@ package com.gtl.nativepayscoopplugin;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
@@ -17,13 +16,13 @@ import com.gtl.nativepayscoopplugin.components.PaymentPlugin;
 import com.gtl.nativepayscoopplugin.config.PaymentConfig;
 import com.gtl.nativepayscoopplugin.interfaces.PaymentCallback;
 
-import org.gtl.nativesdk.android.components.CreatePayScoopOrder;
+/*import org.gtl.nativesdk.android.components.CreatePayScoopOrder;
 import org.gtl.nativesdk.data.dto.order.Customer;
 import org.gtl.nativesdk.data.dto.order.Metadata;
 import org.gtl.nativesdk.data.dto.order.PayScoopOrderRequestDTO;
 import org.gtl.nativesdk.data.dto.order.orderResponse.PayScoopOrderResponseDTO;
 import org.gtl.nativesdk.data.dto.order.orderResponse.failedOrder.PayScoopErrorResponseDTO;
-import org.gtl.nativesdk.data.interfaces.PayScoopOrderCallback;
+import org.gtl.nativesdk.data.interfaces.PayScoopOrderCallback;*/
 
 
 public class MainActivity extends AppCompatActivity {

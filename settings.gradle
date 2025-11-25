@@ -21,3 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Native Pay Scoop Plugin"
 include ':app'
+//include ':payscoopnativelibrary'
+include ':PayScoopNativePlugin'
