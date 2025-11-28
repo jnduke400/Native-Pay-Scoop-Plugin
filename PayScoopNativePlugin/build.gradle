@@ -1,6 +1,10 @@
 plugins {
     alias(libs.plugins.android.library)
+    id 'maven-publish'
 }
+
+group = 'com.gtl.payscoop.native.plugin' // Your group ID
+version = '1.0.0'
 
 android {
     namespace 'com.gtl.payscoopnativeplugin'
@@ -22,6 +26,14 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
+    }
+
+    // NEW BLOCK: Configure the publishing artifact directly via AGP's DSL
+    publishing {
+        singleVariant("release") { // <-- Targets the 'release' build variant
+            withSourcesJar()
+            withJavadocJar()
+        }
     }
 }
 
@@ -48,4 +60,57 @@ dependencies {
     implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
 
     implementation 'org.apache.commons:commons-lang3:3.14.0'
+}
+
+/*
+afterEvaluate {
+    publishing {
+        publications {
+            // Creates a Maven publication from the Android Library component
+            release(MavenPublication) {
+                from components.release
+                // Override groupId and artifactId if needed
+                groupId = project.group
+                artifactId = 'payscoop-native-plugin'
+                version = project.version
+            }
+        }
+        repositories {
+            maven {
+                name = "GitHubPackages"
+                // Replace OWNER with your username/organization and REPOSITORY with the repo name
+                url = uri("https://maven.pkg.github.com/jnduke500/Native-Pay-Scoop-Plugin")
+                credentials {
+                    // Uses the credentials stored in ~/.gradle/gradle.properties
+                    username = project.findProperty("gpr.user") as String
+                    password = project.findProperty("gpr.key") as String
+                }
+            }
+        }
+    }
+}*/
+
+publishing {
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            // Replace OWNER with your username/organization and REPOSITORY with the repo name
+            url = uri("https://maven.pkg.github.com/jnduke500/Native-Pay-Scoop-Plugin")
+            credentials {
+                // Uses the credentials stored in ~/.gradle/gradle.properties
+                username = project.findProperty("gpr.user") as String
+                password = project.findProperty("gpr.key") as String
+            }
+        }
+    }
+    // You can optionally configure the publication name here if needed, but 'release'
+    // is usually registered automatically.
+    publications {
+        release(MavenPublication) {
+            groupId = project.group
+            artifactId = 'payscoop-native-plugin'
+            version = project.version
+            // The 'from components.release' is replaced by the 'singleVariant("release")' above
+        }
+    }
 }
