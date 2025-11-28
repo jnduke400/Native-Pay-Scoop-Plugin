@@ -383,3 +383,5 @@ This plugin is proprietary software. Unauthorized distribution or modification i
 
 **Note**: Always test payments in the sandbox environment before going live. Ensure your implementation handles all possible payment scenarios including failures, timeouts, and user cancellations.
 
+#   N a t i v e - P a y - S c o o p - P l u g i n  
+ 
