@@ -95,7 +95,7 @@ publishing {
         maven {
             name = "GitHubPackages"
             // Replace OWNER with your username/organization and REPOSITORY with the repo name
-            url = uri("https://maven.pkg.github.com/jnduke500/Native-Pay-Scoop-Plugin")
+            url = uri("https://maven.pkg.github.com/jnduke400/Native-Pay-Scoop-Plugin")
             credentials {
                 // Uses the credentials stored in ~/.gradle/gradle.properties
                 username = project.findProperty("gpr.user") as String
